@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Mots de Passe Sécurisé</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="logo.svg" alt="Logo" style="width: 60px; height: 60px; margin-bottom: 15px;">
+            <h1><i class="fas fa-key"></i> Générateur de Mots de Passe</h1>
+            <p class="subtitle">Créez des mots de passe forts et sécurisés en un clic</p>
+        </header>
+
+        <main>
+            <!-- Zone d'affichage du mot de passe -->
+            <div class="password-display">
+                <div class="password-box" id="passwordBox">
+                    <span id="passwordText">Votre mot de passe s'affichera ici</span>
+                    <button class="copy-btn" id="copyBtn" title="Copier">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+                <div class="strength-meter">
+                    <div class="strength-label">Force:</div>
+                    <div class="strength-bar">
+                        <div class="strength-fill" id="strengthFill"></div>
+                    </div>
+                    <div class="strength-text" id="strengthText">-</div>
+                </div>
+            </div>
+
+            <!-- Options de génération -->
+            <div class="options-panel">
+                <h2>Options</h2>
+                
+                <!-- Longueur -->
+                <div class="option-group">
+                    <label for="lengthRange">
+                        <span class="label-text">Longueur: <strong id="lengthValue">16</strong></span>
+                    </label>
+                    <input type="range" id="lengthRange" min="4" max="50" value="16" class="range-input">
+                    <div class="range-labels">
+                        <span>4</span>
+                        <span>50</span>
+                    </div>
+                </div>
+
+                <!-- Options de caractères -->
+                <div class="option-group checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="uppercase" checked>
+                        <label for="uppercase">
+                            <i class="fas fa-check"></i>
+                            Lettres majuscules (A-Z)
+                        </label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lowercase" checked>
+                        <label for="lowercase">
+                            <i class="fas fa-check"></i>
+                            Lettres minuscules (a-z)
+                        </label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="numbers" checked>
+                        <label for="numbers">
+                            <i class="fas fa-check"></i>
+                            Chiffres (0-9)
+                        </label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="symbols" checked>
+                        <label for="symbols">
+                            <i class="fas fa-check"></i>
+                            Symboles (!@#$%^&*)
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Bouton de génération -->
+                <button class="generate-btn" id="generateBtn">
+                    <i class="fas fa-sync-alt"></i>
+                    Générer un nouveau mot de passe
+                </button>
+            </div>
+
+            <!-- Historique -->
+            <div class="history-panel">
+                <div class="history-header">
+                    <h2>Historique</h2>
+                    <button class="clear-btn" id="clearBtn" title="Effacer l'historique">
+                        <i class="fas fa-trash"></i> Effacer
+                    </button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <!-- Les mots de passe générés apparaîtront ici -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Message de confirmation -->
+        <div class="toast" id="toast">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">Copié dans le presse-papier!</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
